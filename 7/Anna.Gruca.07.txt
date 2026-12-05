@@ -1,0 +1,125 @@
+﻿polecenie:
+Przeprowadź dopasowania wielosekwencyjne dla zadanego zbioru danych metodami Clustal, Muscle,
+T-Coffee oraz MAFFT. Zidentyfikuj różnice pomiędzy zestawieniami.
+
+Zobacz wyniki dopasowania, zidentyfikuj i wypisz kilka pozycji konserwatywnych, kliknij na
+opcję show colors (Muscle, Clustal), aby zobaczyć czy aminokwasy w obrębie kolumn mają podobne właściwości
+
+Zwróć uwagę, które pary sekwencji mają najwyższą punktację. Czy jest to zgodnie z oczekiwaniami?
+Co oznaczają plusy w sekwencji konsensusowej?
+Zidentyfikuj i wypisz kilka pozycji gdzie zaszła zmiana hydrofobowości
+
+Porównaj wyniki otrzymane każdą metodą. Czy są między nimi różnice? Jak duże? Z czego wynikają?
+Po wykonaniu wszystkich eksperymentów, zaproponuj ostateczną sekwencję konsensusową.
+
+Który z tych dwóch genów jest bardziej konserwatywny? jak myślisz dlaczego?
+
+
+rozwiązanie:
+Porównanie dopasowań MHC:
+
+Clustal Omega uzyskał dopasowanie, w którym szczególnie widoczne są różnice w początkowych fragmentach sekwencji.
+>Sekwencje człowieka i myszy rozpoczynają się od długiego obszaru luk.
+>Sekwencja szympansa zawiera dodatkowy fragment początkowy, rozpoczynający się od MCFICGMLKEMS.
+>Szczur posiada długi fragment N-końcowy, który nie występuje w analogicznej postaci u pozostałych organizmów.
+>Od pozycji zawierającej motyw MVDGTLLLLLSEALALTQTW dopasowanie staje się znacznie bardziej zgodne.
+W centralnej części sekwencji widoczna jest duża konserwatywność, szczególnie w motywach:
+GEPRFISVGYVDDTQF
+NEDLRSW
+CWALGFY
+QKWAAVVV
+W końcowej części występują większe różnice dotyczące długości fragmentów, liczby luk oraz sekwencji aminokwasowych.
+
+
+Dopasowanie MUSCLE jest bardzo podobne do wyniku Clustal Omega w obszarze konserwatywnym, ale różni się rozmieszczeniem luk.
+Najważniejsze różnice:
+>MUSCLE inaczej dopasowuje początkowe fragmenty szympansa i szczura.
+>W regionie poprzedzającym motyw MVDGT przesunięte są niektóre luki.
+>W części końcowej MUSCLE inaczej rozmieszcza fragmenty zawierające GIIAGLVLLGSV oraz sekwencje hydrofobowe gryzoni.
+>W centralnym obszarze domeny zewnątrzkomórkowej dopasowanie pozostaje bardzo podobne do Clustal Omega.
+Wskazuje to, że algorytm dobrze rozpoznaje konserwatywne regiony, ale inaczej optymalizuje obszary zmienne.
+
+
+T-Coffee generuje najbardziej zauważalnie odmienne dopasowanie w początkowej części sekwencji.
+Wynik pokazuje:
+>grupowanie człowieka i szympansa w identycznych kolumnach dla wielu fragmentów;
+>wspólne dopasowanie myszy i szczura w konserwatywnych regionach;
+>przesunięcia luk w N-końcowym fragmencie;
+>nieco inne rozmieszczenie luk w części końcowej.
+W centralnej części można jednak zauważyć zachowanie tych samych charakterystycznych motywów co w pozostałych metodach.
+T-Coffee wykorzystuje informacje z wielu dopasowań parami, dlatego jego wynik może różnić się od dopasowania uzyskanego metodami opartymi na innym sposobie budowania początkowego układu sekwencji.
+
+
+Wynik MAFFT jest szczególnie czytelny pod względem zachowania konserwatywnych fragmentów.
+Widoczne są:
+>wspólne motywy w centralnej części białka;
+>wyraźne różnice długości sekwencji początkowych;
+>liczne podstawienia w regionach zmiennych;
+>odmienne rozmieszczenie luk w końcowym fragmencie transbłonowym i cytoplazmatycznym.
+MAFFT dobrze zachowuje zgodność regionów, w których sekwencje mają wysokie podobieństwo.
+
+
+Bezpośrednio porównując te cztery dopasowania, wnioskować możemy, że różnice pomiędzy algorytmami nie dotyczą całego białka w jednakowym stopniu.
+Zgodny rdzeń zauważalny jest w Clustal Omega (dobrze zachowane regiony konserwatywne, widoczne różnice w początkowym i końcowym fragmencie), MUSCLE (bardzo podobny układ do Clustal Omega, ale inne rozmieszczenie niektórych luk),
+oraz MAFFT (zachowuje podobny układ regionów konserwatywnych, ale inaczej rozmieszcza część luk), natomiast w T-Coffee wyodrębniony jest inny układ luk
+(widoczne przesunięcia w początkowym fragmencie oraz nieco inny sposób dopasowania końcowych regionów).
+
+Identyfikacja pozycji konserwatywnych:
+GEPRF -> Bardzo wysoka zgodność wszystkich metod;
+VGYVDDTQF -> Zachowany fragment domeny zewnątrzkomórkowej;
+NEDLRSW -> Silnie konserwatywny motyw;
+CWALGFY -> Identyczny fragment we wszystkich czterech sekwencjach;
+QKWAAVVV -> Zachowany fragment w dalszej części białka.
+
+
+Porównanie wyników otrzymanych każdą metodą (Czy są między nimi różnice? Jak duże? Z czego wynikają?)
+Tak, wyniki uzyskane czterema metodami różnią się między sobą, jednak różnice nie są równomiernie rozłożone w całym białku.
+Największa zgodność występuje w środkowej części sekwencji, obejmującej domeny zewnątrzkomórkowe. Wszystkie algorytmy rozpoznają tam podobne fragmenty konserwatywne, np. GEPRF, VGYVDDTQF oraz CWALGFY.
+Większe różnice występują na początku i na końcu sekwencji. Dotyczą głównie rozmieszczenia luk i sposobu dopasowania fragmentów o różnej długości.
+Clustal Omega i MUSCLE uzyskały bardzo zbliżone wyniki. MAFFT również zachował podobny układ głównych regionów konserwatywnych. T-Coffee wykazuje bardziej zauważalne różnice w niektórych fragmentach początkowych i końcowych.
+Różnice te wynikają z odmiennych strategii dopasowywania sekwencji, sposobu konstruowania dopasowania początkowego oraz optymalizacji położenia luk. Nie oznaczają one jednak, że któryś algorytm rozpoznał zupełnie inne białko.
+Wniosek: cztery metody dają zgodny obraz głównej struktury homologicznej MHC, ale różnią się szczegółami dopasowania regionów zmiennych. Największą zgodność można zaobserwować w regionach konserwatywnych, natomiast największe rozbieżności dotyczą fragmentów o różnej długości.
+
+Można przyjąć konsensus oparty na wspólnych kolumnach dopasowania, a nie na jednej wybranej sekwencji organizmu.
+W konsensusie należy uwzględnić następujące fragmenty:
+Najbardziej konserwatywne motywy (fragmenty wspólne lub silnie zachowane w badanych sekwencjach):
+GEPRF
+VGYVDDTQF
+NEDLRSW
+CWALGFY
+QKWAAVVV
+W pozostałych pozycjach należy wybierać aminokwas występujący najczęściej w danej kolumnie. Jeżeli występują dwa aminokwasy o podobnych właściwościach, można uwzględnić charakter podstawienia zachowawczego.
+Warto również uwzględnić fakt, że w przypadku MHC część zmienności jest biologicznie istotna. Nie należy zatem traktować wszystkich różnic jako błędów dopasowania.
+
+Komentarz do uzyskanych drzew przewodnich: Drzewa przewodnie pokazują podobne relacje ewolucyjne między sekwencjami, co potwierdza zgodność wyników uzyskanych różnymi metodami: człowiek i szympans utworzyły jedną grupę, a mysz i szczur drugą.
+
+
+
+Analiza dopasowania wielosekwencyjnego rodopsyny:
+Porównanie sekwencji rodopsyny (u kury występuje opsyna wrażliwa na światło zielone) z ośmiu gatunków: człowieka, szympansa, psa, bydła, myszy, szczura, danio pręgowanego i kury wykazuje, że rodopsyna jest silnie konserwatywnym białkiem, szczególnie w odcinkach odpowiedzialnych za jej strukturę i funkcję. Różnice między algorytmami dotyczą głównie rozmieszczenia luk oraz bardziej zmiennych fragmentów sekwencji, a nie zasadniczego układu konserwatywnych regionów.
+Największe podobieństwo sekwencji widoczne jest w środkowej części białka, obejmującej charakterystyczne motywy rodopsyny. W dopasowaniach powtarzają się między innymi:
+- MNGTEG – konserwatywny początek sekwencji u większości analizowanych gatunków;
+- VVRSPF – motyw zachowany w wielu sekwencjach;
+- HKKLR – fragment o wysokim stopniu podobieństwa;
+- NFRFGE – konserwatywny fragment środkowej części białka;
+- WVM oraz sąsiadujące z nim odcinki hydrofobowe;
+- YMFV i fragmenty zawierające FF – regiony zachowane w części transbłonowej.
+Największe różnice występują w końcowej części białka, szczególnie w odcinku bogatym w aminokwasy polarnie i w fragmentach ogona C-końcowego. Widać tam również różnice długości sekwencji i liczne luki.
+
+Analizując macierze identyczności można wskazać relacje:
+- człowiek i szympans – sekwencje bardzo podobne; w przedstawionym dopasowaniu MAFFT są identyczne;
+- mysz i szczur – sekwencje bardzo podobne, z niewielkimi różnicami w kilku pozycjach;
+- pies i bydło – duże podobieństwo do sekwencji człowieka i szympansa;
+- danio pręgowany – więcej różnic w porównaniu z ssakami;
+- kura – również wykazuje wyraźne różnice względem ssaków, szczególnie w kilku fragmentach części środkowej i końcowej.
+
+Konsensus dopasowania wskazuje aminokwasy najczęściej występujące w danej kolumnie. W przypadku rodopsyny szczególnie dobrze zachowane są fragmenty początkowe i środkowe oraz liczne odcinki hydrofobowe.
+Zmiany hydrofobowości:
+zgodnie z kolorystycznymi oznaczeniami (kolor czerwony oznacza aminokwasy hydrofobowe, a niebieski hydrofilowe) to w odcinkach transbłonowych dominują czerwone fragmenty.
+
+Ogólne porównanie czterech algorytmów: wszystkie algorytmy wskazują na podobny układ regionów konserwatywnych. Największe różnice dotyczą położenia luk i sposobu wyrównania fragmentów zmiennych. Nie zmienia to głównego wniosku, że rodopsyna jest białkiem silnie konserwatywnym.
+
+Wnioski porównawcze: Na podstawie wyników rodopsyny oraz wcześniej przedstawionych dopasowań MHC klasy I można stwierdzić, że rodopsyna jest bardziej konserwatywna niż MHC.
+Rodopsyna wykazuje duże podobieństwo nawet między odległymi ewolucyjnie gatunkami. W jej sekwencji zachowane są liczne fragmenty, szczególnie te związane ze strukturą błonową i funkcją białka. Nawet u danio pręgowanego i kury widoczne są charakterystyczne motywy wspólne z sekwencjami ssaków.
+MHC wykazuje większą zmienność, szczególnie w regionach odpowiedzialnych za wiązanie i prezentację peptydów. Zmienność tych fragmentów jest związana z funkcją układu odpornościowego i koniecznością rozpoznawania wielu różnych antygenów.
+ostatecznie rodopsyna jest bardziej konserwatywna niż MHC klasy I, ponieważ pełni podstawową funkcję w procesie widzenia, a jej struktura musi pozostać odpowiednio zachowana, aby białko mogło prawidłowo działać. MHC klasy I jest natomiast bardziej zmienne, ponieważ różnorodność jego sekwencji umożliwia prezentowanie szerokiego zakresu antygenów.
